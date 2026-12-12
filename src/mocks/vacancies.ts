@@ -19,3 +19,12 @@ export function toVacancyItem(record: DemoVacancyRecord): VacancyItem {
 
 /** Усі вакансії = demo_vacancies з career_match_quiz.json + UI-деталі */
 export const MOCK_VACANCIES: VacancyItem[] = QUIZ_SPEC.demo_vacancies.map(toVacancyItem);
+
+/**
+ * Закрита вакансія для демонстрації B15 (/vacancy/demo_closed): копія першої з JSON.
+ * Не входить у MOCK_VACANCIES, тому не впливає на стрічку та check:quiz.
+ */
+const CLOSED_DEMO_VACANCY: VacancyItem = { ...MOCK_VACANCIES[0], id: 'demo_closed', status: 'closed' };
+
+/** Для пошуку за :id з URL */
+export const VACANCIES_BY_URL: VacancyItem[] = [...MOCK_VACANCIES, CLOSED_DEMO_VACANCY];

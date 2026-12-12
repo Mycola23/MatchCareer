@@ -9,6 +9,8 @@ export const selectQuizStep = (state: RootState) => state.candidate.quizStep;
 export const selectQuizAnswers = (state: RootState) => state.candidate.quizAnswers;
 /** Сирі бали 0..100 по 6 напрямах або null */
 export const selectCareerDna = (state: RootState) => state.candidate.careerDna;
+/** Профіль кандидата для матчингу: виводиться зі стану, окремо не зберігається */
+export const selectCandidateProfile = selectCareerDna;
 export const selectLikedIds = (state: RootState) => state.candidate.likedIds;
 export const selectDismissedIds = (state: RootState) => state.candidate.dismissedIds;
 export const selectApplications = (state: RootState) => state.candidate.applications;

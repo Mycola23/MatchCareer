@@ -1,0 +1,25 @@
+.bar {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-md) 0;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+.button:hover {
+  border-color: var(--color-primary-border);
+}
+
+.liked {
+  color: var(--color-primary);
+}

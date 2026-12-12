@@ -68,6 +68,9 @@ const candidateSlice = createSlice({
 
     // --- Відгуки ---
     submitApplication(state, action: PayloadAction<ApplicationRecord>) {
+      // Один відгук на вакансію: повторний (напр. подвійний клік) ігнорується
+      const { vacancyId } = action.payload;
+      if (state.applications.some(application => application.vacancyId === vacancyId)) return;
       state.applications.unshift(action.payload);
     },
 

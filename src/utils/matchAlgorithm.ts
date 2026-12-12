@@ -32,6 +32,15 @@ export function getMatchTier(score: number): MatchTier {
   return 'base';
 }
 
+/** % відповідності однієї вакансії; без профілю або з невалідними вагами — `null` */
+export function calculateVacancyMatch(scores: InterestScores | null, vacancy: VacancyItem): RankedVacancy {
+  if (scores === null || !validateInterestWeights(vacancy.interestWeights)) {
+    return { vacancy, matchScore: null, matchTier: null };
+  }
+  const matchScore = calculateMatchScore(scores, vacancy.interestWeights);
+  return { vacancy, matchScore, matchTier: getMatchTier(matchScore) };
+}
+
 /** Лексикографічне порівняння id (не залежить від локалі) */
 function compareIds(a: string, b: string): number {
   if (a < b) return -1;
@@ -61,14 +70,10 @@ export function getRankedReelsFeed(
   dismissedIds: readonly string[] = [],
 ): RankedVacancy[] {
   const dismissed = new Set(dismissedIds);
-  const eligible = vacancies.filter(
-    (vacancy) => vacancy.status === FEED_ELIGIBLE_STATUS && !dismissed.has(vacancy.id),
-  );
+  const eligible = vacancies.filter(vacancy => vacancy.status === FEED_ELIGIBLE_STATUS && !dismissed.has(vacancy.id));
 
   if (scores === null) {
-    return [...eligible]
-      .sort(byPublishedDescThenId)
-      .map((vacancy) => ({ vacancy, matchScore: null, matchTier: null }));
+    return [...eligible].sort(byPublishedDescThenId).map(vacancy => ({ vacancy, matchScore: null, matchTier: null }));
   }
 
   const scored: Array<{ vacancy: VacancyItem; matchScore: number }> = [];
@@ -87,6 +92,6 @@ export function getRankedReelsFeed(
 
   return [
     ...scored.map(({ vacancy, matchScore }) => ({ vacancy, matchScore, matchTier: getMatchTier(matchScore) })),
-    ...invalid.map((vacancy) => ({ vacancy, matchScore: null, matchTier: null })),
+    ...invalid.map(vacancy => ({ vacancy, matchScore: null, matchTier: null })),
   ];
 }
