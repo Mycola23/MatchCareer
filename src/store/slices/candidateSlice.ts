@@ -6,6 +6,7 @@ import type { InterestScores } from '@/types/quiz';
 
 export const initialCandidateState: CandidateState = {
   hasSeenOnboarding: false,
+  hasSeenReelsHint: false,
   quizStep: 0,
   quizAnswers: {},
   careerDna: null,
@@ -45,17 +46,24 @@ const candidateSlice = createSlice({
     },
 
     // --- Reels / Обране ---
+    markReelsHintSeen(state) {
+      state.hasSeenReelsHint = true;
+    },
     likeVacancy(state, action: PayloadAction<string>) {
       const id = action.payload;
       if (!state.likedIds.includes(id)) state.likedIds.push(id);
-      state.dismissedIds = state.dismissedIds.filter((item) => item !== id);
+      state.dismissedIds = state.dismissedIds.filter(item => item !== id);
     },
     unlikeVacancy(state, action: PayloadAction<string>) {
-      state.likedIds = state.likedIds.filter((item) => item !== action.payload);
+      state.likedIds = state.likedIds.filter(item => item !== action.payload);
     },
     dismissVacancy(state, action: PayloadAction<string>) {
       const id = action.payload;
       if (!state.dismissedIds.includes(id)) state.dismissedIds.push(id);
+    },
+    /** «Переглянути пропущені знову» */
+    resetDismissed(state) {
+      state.dismissedIds = [];
     },
 
     // --- Відгуки ---
@@ -77,9 +85,11 @@ export const {
   goToPrevQuestion,
   completeTest,
   resetTest,
+  markReelsHintSeen,
   likeVacancy,
   unlikeVacancy,
   dismissVacancy,
+  resetDismissed,
   submitApplication,
   resetAll,
 } = candidateSlice.actions;

@@ -39,6 +39,21 @@
   /* Reels gradient (фіолетовий → темний) */
   --gradient-reel: linear-gradient(180deg, #6c38ff 0%, #3a2478 48%, #141226 100%);
 
+  /* Reels: картка, штампи та оверлеї (B07–B12) */
+  --gradient-reel-scrim: linear-gradient(
+    180deg,
+    rgba(20, 18, 38, 0.44) 0%,
+    rgba(20, 18, 38, 0) 22%,
+    rgba(20, 18, 38, 0) 34%,
+    rgba(20, 18, 38, 0.88) 100%
+  );
+  --color-glass: rgba(255, 255, 255, 0.16);
+  --color-glass-hover: rgba(255, 255, 255, 0.28);
+  --shadow-stamp: 0 12px 32px rgba(20, 18, 38, 0.36);
+  --shadow-match-high: 0 0 0 2px var(--color-primary), 0 4px 24px rgba(185, 243, 91, 0.48);
+  --duration-reel-exit: 220ms; /* збігається з REEL_EXIT_MS */
+  --duration-reel-demo: 15s;
+
   /* Spacing */
   --space-2xs: 2px;
   --space-xs: 4px;

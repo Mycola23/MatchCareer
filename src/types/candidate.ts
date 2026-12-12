@@ -1,12 +1,14 @@
 import type { ApplicationRecord } from './application';
-import type { CareerDnaScore, QuizAnswers } from './quiz';
+import type { InterestScores, QuizAnswers } from './quiz';
 
 export interface CandidateState {
   hasSeenOnboarding: boolean;
-  completedTest: boolean;
+  /** Підказку жестів B08 уже показано та закрито */
+  hasSeenReelsHint: boolean;
   quizStep: number; // індекс поточного питання (0-based)
   quizAnswers: QuizAnswers;
-  careerDna: CareerDnaScore[];
+  /** Сирі бали Career DNA; `null` — тест не пройдено */
+  careerDna: InterestScores | null;
   likedIds: string[];
   dismissedIds: string[];
   applications: ApplicationRecord[];

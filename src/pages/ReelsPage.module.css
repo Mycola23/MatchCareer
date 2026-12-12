@@ -1,0 +1,35 @@
+/* Займає весь простір над нижньою навігацією; min-height — для горизонтальної орієнтації */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--bottom-nav-height) - var(--safe-bottom) - var(--safe-top));
+  min-height: 480px;
+  background-color: var(--color-bg-dark);
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Підкладка наступної картки: видно під час свайпу */
+.underlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-reel);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-lg);
+  text-align: center;
+  opacity: 0.6;
+  transform: scale(0.95);
+}
