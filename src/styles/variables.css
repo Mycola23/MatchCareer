@@ -1,0 +1,87 @@
+:root {
+  /* Brand */
+  --color-primary: #6c38ff;
+  --color-primary-hover: #5827e5;
+  --color-primary-soft: #efeaff;
+  --color-primary-border: #cdbdff;
+  --color-accent-lime: #b9f35b;
+  --color-accent-lime-hover: #a7e240;
+
+  /* Surfaces */
+  --color-bg-outer: #eceaf5;
+  --color-bg-app: #f8f7fc;
+  --color-bg-surface: #ffffff;
+  --color-bg-dark: #141226;
+  --color-bg-muted: #e6e4f0;
+
+  /* Text */
+  --color-text-primary: #14141a;
+  --color-text-secondary: #686876;
+  --color-text-disabled: #9b99a8;
+  --color-text-inverse: #ffffff;
+  --color-text-on-lime: #14141a;
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.72);
+
+  /* Lines & states */
+  --color-border: #e6e4f0;
+  --color-disabled-bg: #e4e1ec;
+  --color-success: #22c55e;
+  --color-success-strong: #0e7c4a;
+  --color-danger: #ef4444;
+  --color-danger-soft: #fef2f2;
+  --color-overlay: rgba(20, 18, 38, 0.56);
+
+  /* Onboarding hero (B01) */
+  --gradient-onboarding: linear-gradient(180deg, #4a2ea8 0%, #241a4d 100%);
+  --color-sheet-handle: #d9d6e6;
+  --shadow-sheet: 0 -8px 32px rgba(20, 18, 38, 0.18);
+
+  /* Reels gradient (фіолетовий → темний) */
+  --gradient-reel: linear-gradient(180deg, #6c38ff 0%, #3a2478 48%, #141226 100%);
+
+  /* Spacing */
+  --space-2xs: 2px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(20, 18, 38, 0.06);
+  --shadow-md: 0 4px 16px rgba(20, 18, 38, 0.08);
+  --shadow-shell: 0 0 48px rgba(108, 56, 255, 0.12);
+
+  /* Typography */
+  --font-sans: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-md: 16px;
+  --font-size-lg: 20px;
+  --font-size-xl: 24px;
+  --font-size-2xl: 28px;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-tight: 1.2;
+  --line-height-base: 1.5;
+
+  /* Motion */
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+
+  /* Layout */
+  --app-max-width: 430px;
+  --bottom-nav-height: 68px;
+  --touch-target: 44px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}

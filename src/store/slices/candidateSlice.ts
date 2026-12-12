@@ -1,0 +1,87 @@
+import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { QUIZ_QUESTION_COUNT } from '@/mocks/quizQuestions';
+import type { ApplicationRecord } from '@/types/application';
+import type { CandidateState } from '@/types/candidate';
+import type { InterestScores } from '@/types/quiz';
+
+export const initialCandidateState: CandidateState = {
+  hasSeenOnboarding: false,
+  quizStep: 0,
+  quizAnswers: {},
+  careerDna: null,
+  likedIds: [],
+  dismissedIds: [],
+  applications: [],
+};
+
+const candidateSlice = createSlice({
+  name: 'candidate',
+  initialState: initialCandidateState,
+  reducers: {
+    markOnboardingSeen(state) {
+      state.hasSeenOnboarding = true;
+    },
+
+    // --- Тест ---
+    saveQuizAnswer(state, action: PayloadAction<{ questionId: string; optionId: string }>) {
+      state.quizAnswers[action.payload.questionId] = action.payload.optionId;
+    },
+    goToNextQuestion(state) {
+      state.quizStep = Math.min(state.quizStep + 1, Math.max(QUIZ_QUESTION_COUNT - 1, 0));
+    },
+    goToPrevQuestion(state) {
+      state.quizStep = Math.max(state.quizStep - 1, 0);
+    },
+    completeTest(state, action: PayloadAction<InterestScores>) {
+      state.careerDna = action.payload;
+      state.hasSeenOnboarding = true;
+      state.quizStep = 0;
+    },
+    /** «Пройти тест ще раз»: очищає відповіді та результат, зберігає лайки й відгуки */
+    resetTest(state) {
+      state.quizStep = 0;
+      state.quizAnswers = {};
+      state.careerDna = null;
+    },
+
+    // --- Reels / Обране ---
+    likeVacancy(state, action: PayloadAction<string>) {
+      const id = action.payload;
+      if (!state.likedIds.includes(id)) state.likedIds.push(id);
+      state.dismissedIds = state.dismissedIds.filter((item) => item !== id);
+    },
+    unlikeVacancy(state, action: PayloadAction<string>) {
+      state.likedIds = state.likedIds.filter((item) => item !== action.payload);
+    },
+    dismissVacancy(state, action: PayloadAction<string>) {
+      const id = action.payload;
+      if (!state.dismissedIds.includes(id)) state.dismissedIds.push(id);
+    },
+
+    // --- Відгуки ---
+    submitApplication(state, action: PayloadAction<ApplicationRecord>) {
+      state.applications.unshift(action.payload);
+    },
+
+    /** «Очистити мої локальні дані» (B23) */
+    resetAll() {
+      return initialCandidateState;
+    },
+  },
+});
+
+export const {
+  markOnboardingSeen,
+  saveQuizAnswer,
+  goToNextQuestion,
+  goToPrevQuestion,
+  completeTest,
+  resetTest,
+  likeVacancy,
+  unlikeVacancy,
+  dismissVacancy,
+  submitApplication,
+  resetAll,
+} = candidateSlice.actions;
+
+export default candidateSlice.reducer;

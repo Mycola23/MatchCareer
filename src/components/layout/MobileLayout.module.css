@@ -1,0 +1,28 @@
+.wrapper {
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  background-color: var(--color-bg-outer);
+}
+
+.shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--app-max-width);
+  min-height: 100dvh;
+  background-color: var(--color-bg-app);
+  box-shadow: var(--shadow-shell);
+}
+
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--safe-top);
+}
+
+.withNav {
+  padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom));
+}

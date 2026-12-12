@@ -1,0 +1,2382 @@
+{
+  "schema_version": "1.0.0",
+  "id": "career_match_interest_uk_v1",
+  "locale": "uk-UA",
+  "title": "Відкрий свої професійні інтереси",
+  "purpose": "Персоналізація стрічки вакансій за інтересами кандидата. Не оцінювання здібностей, придатності чи шансів на працевлаштування.",
+  "methodology": {
+    "basis": "П’ять типів професій за Є. Клімовим; цифровий напрям, твердження, шкала, ваги та алгоритм — авторська продуктова адаптація.",
+    "validation_status": "unvalidated_mvp",
+    "official_mon_test": false,
+    "source_scope": "Діагностичний мінімум МОН містить ДДО для віку 14–18 років; це не підтверджує валідність нашої адаптації для будь-якої вікової групи.",
+    "sources": [
+      {
+        "title": "Діагностичний мінімум, розділ 4, п. 5.19",
+        "url": "https://mon.gov.ua/static-objects/mon/sites/1/minimumi.pdf"
+      },
+      {
+        "title": "Наказ МОН від 24.11.2025 №1541",
+        "url": "https://mon.gov.ua/npa/pro-zatverdzhennia-kontseptsii-profesiinoi-oriientatsii-ta-kariernoho-konsultuvannia-u-systemi-osvity-ukrainy-na-2025-2030-roky-ta-planu-zakhodiv-z-realizatsii-kontseptsii-profesiinoi-oriient"
+      },
+      {
+        "title": "ІМЗО: методичні матеріали",
+        "url": "https://imzo.gov.ua/orhanizatsiia-ta-provedennia-proforiientatsiynoi-roboty/metodychni-materialy/"
+      },
+      {
+        "title": "КрНУ: практичне застосування типології",
+        "url": "https://www.kdu.edu.ua/new/detail.php?id=4047"
+      }
+    ]
+  },
+  "ui": {
+    "registration_required": false,
+    "optional_test": true,
+    "instructions": "Оціни, наскільки кожне твердження про тебе. Відповідай за власним інтересом, а не за тим, що вже вмієш. Правильних чи неправильних відповідей немає.",
+    "estimated_minutes": 4,
+    "question_count": 24,
+    "one_question_per_screen": true,
+    "show_progress": true,
+    "result_disclaimer": "Результат описує твої поточні інтереси, а не здібності чи придатність до професії. Можеш переглядати всі вакансії."
+  },
+  "parameters": [
+    {
+      "id": "human",
+      "label": "Людина — людина",
+      "description": "Спілкування, допомога, навчання та робота з людьми.",
+      "origin": "klimov_typology"
+    },
+    {
+      "id": "technical",
+      "label": "Людина — техніка",
+      "description": "Практична робота з інструментами, матеріалами, обладнанням і механізмами.",
+      "origin": "klimov_typology"
+    },
+    {
+      "id": "symbolic",
+      "label": "Людина — знакова система",
+      "description": "Робота з числами, документами, текстами, даними та умовними позначеннями.",
+      "origin": "klimov_typology"
+    },
+    {
+      "id": "artistic",
+      "label": "Людина — художній образ",
+      "description": "Створення образів, естетичних рішень та творчого контенту.",
+      "origin": "klimov_typology"
+    },
+    {
+      "id": "nature",
+      "label": "Людина — природа",
+      "description": "Робота з живими організмами, природними процесами та довкіллям.",
+      "origin": "klimov_typology"
+    },
+    {
+      "id": "digital",
+      "label": "Людина — цифрові технології",
+      "description": "Створення, налаштування та дослідження цифрових систем і продуктів.",
+      "origin": "career_match_extension"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "type": "single_select",
+      "text": "Мені цікаво пояснювати іншим людям те, чого вони ще не знають.",
+      "parameter": "human",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": -2,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": -1,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 1,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 2,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "single_select",
+      "text": "Мені цікаво розбиратися, як влаштовані механізми та обладнання.",
+      "parameter": "technical",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": -2,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": -1,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 1,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 2,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "single_select",
+      "text": "Мені подобається вигадувати візуальні образи та оформлення.",
+      "parameter": "artistic",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": -2,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": -1,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 1,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 2,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "type": "single_select",
+      "text": "Мені подобається впорядковувати інформацію в таблицях або списках.",
+      "parameter": "symbolic",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": -2,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": -1,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 1,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 2,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "type": "single_select",
+      "text": "Мені цікаво спостерігати за розвитком рослин або поведінкою тварин.",
+      "parameter": "nature",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": -2,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": -1,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 1,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 2,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "single_select",
+      "text": "Мені цікаво розбиратися, як працюють сайти, застосунки чи програми.",
+      "parameter": "digital",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": -2
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": -1
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 1
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "single_select",
+      "text": "Мені подобається збирати або ремонтувати фізичні предмети за допомогою інструментів.",
+      "parameter": "technical",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": -2,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": -1,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 1,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 2,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "type": "single_select",
+      "text": "Мені цікаво з’ясовувати потреби людей і допомагати їм знаходити рішення.",
+      "parameter": "human",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": -2,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": -1,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 1,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 2,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "single_select",
+      "text": "Мені подобається налаштовувати цифрові інструменти під конкретні завдання.",
+      "parameter": "digital",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": -2
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": -1
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 1
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "single_select",
+      "text": "Мені подобається доглядати за рослинами або тваринами.",
+      "parameter": "nature",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": -2,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": -1,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 1,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 2,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "single_select",
+      "text": "Мені цікаво знаходити закономірності в числах або наборах даних.",
+      "parameter": "symbolic",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": -2,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": -1,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 1,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 2,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "single_select",
+      "text": "Мені подобається перетворювати ідею на малюнок, фотографію, відео чи інший творчий результат.",
+      "parameter": "artistic",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": -2,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": -1,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 1,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 2,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "single_select",
+      "text": "Мені цікаво досліджувати ґрунт, воду, рослини або інші природні об’єкти.",
+      "parameter": "nature",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": -2,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": -1,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 1,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 2,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "type": "single_select",
+      "text": "Мені подобається перевіряти записи, розрахунки чи документи на точність.",
+      "parameter": "symbolic",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": -2,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": -1,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 1,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 2,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "type": "single_select",
+      "text": "Мені подобається консультувати людей та відповідати на їхні запитання.",
+      "parameter": "human",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": -2,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": -1,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 1,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 2,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "single_select",
+      "text": "Мені цікаво знаходити причини помилок у роботі програм або цифрових сервісів.",
+      "parameter": "digital",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": -2
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": -1
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 1
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "single_select",
+      "text": "Мені цікаво експериментувати з кольором, композицією, формою або звуком.",
+      "parameter": "artistic",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": -2,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": -1,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 1,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 2,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "single_select",
+      "text": "Мені цікаво знаходити причини несправностей обладнання та способи їх усунення.",
+      "parameter": "technical",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": -2,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": -1,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 1,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 2,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "single_select",
+      "text": "Мені цікаво створювати цифрові рішення або автоматизувати завдання за допомогою програм.",
+      "parameter": "digital",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": -2
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": -1
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 1
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "single_select",
+      "text": "Мені подобається створювати оригінальні творчі рішення, навіть якщо немає готового зразка.",
+      "parameter": "artistic",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": -2,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": -1,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 1,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 2,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "type": "single_select",
+      "text": "Мені подобається працювати з деталями, вимірювальними приладами та матеріалами.",
+      "parameter": "technical",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": -2,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": -1,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 1,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 2,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "type": "single_select",
+      "text": "Мені цікаво організовувати взаємодію людей для досягнення спільної мети.",
+      "parameter": "human",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": -2,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": -1,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 1,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 2,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "type": "single_select",
+      "text": "Мені цікаво працювати з кодами, схемами, класифікаціями або умовними позначеннями.",
+      "parameter": "symbolic",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": -2,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": -1,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 1,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 2,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "type": "single_select",
+      "text": "Мені цікаво виконувати практичні завдання, пов’язані зі збереженням довкілля.",
+      "parameter": "nature",
+      "question_weight": 1,
+      "options": [
+        {
+          "id": "1",
+          "label": "Зовсім не про мене",
+          "value": -2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": -2,
+            "digital": 0
+          }
+        },
+        {
+          "id": "2",
+          "label": "Скоріше не про мене",
+          "value": -1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": -1,
+            "digital": 0
+          }
+        },
+        {
+          "id": "3",
+          "label": "Важко сказати",
+          "value": 0,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 0,
+            "digital": 0
+          }
+        },
+        {
+          "id": "4",
+          "label": "Скоріше про мене",
+          "value": 1,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 1,
+            "digital": 0
+          }
+        },
+        {
+          "id": "5",
+          "label": "Повністю про мене",
+          "value": 2,
+          "effects": {
+            "human": 0,
+            "technical": 0,
+            "symbolic": 0,
+            "artistic": 0,
+            "nature": 2,
+            "digital": 0
+          }
+        }
+      ]
+    }
+  ],
+  "scoring": {
+    "answer_effect_range": [
+      -2,
+      2
+    ],
+    "parameter_score_range": [
+      0,
+      100
+    ],
+    "question_weight_default": 1,
+    "formula": "For each parameter p: S[p] = 50 + 25 * sum(q.question_weight * selected_option.effects[p] for q where q.parameter == p) / sum(q.question_weight for q where q.parameter == p).",
+    "completion_rule": "Exactly one valid answer per question; score only after all 24 answers. Replacing an answer replaces its contribution.",
+    "missing_answers": "Return null profile until complete; do not treat missing as neutral.",
+    "result_order": "Sort descending by unrounded score; ties share rank; show all six.",
+    "all_equal": "No dominant interest; show broad exploration and do not invent a top type.",
+    "rounding": "Keep raw scores for ranking; round only display (nearest integer, half up)."
+  },
+  "matching": {
+    "entity": "vacancy",
+    "one_reel_per_vacancy": true,
+    "vacancy_weights_unit": "percent of task profile, each 0..100, sum exactly 100",
+    "vacancy_weight_source": "Manually assign from actual vacancy tasks, verify with employer; not a measure of employer quality or candidate qualifications.",
+    "formula": "match_score = sum(S[p] * vacancy.interest_weights[p] for p in parameters) / 100",
+    "sort": [
+      "match_score DESC (unrounded)",
+      "vacancy_id ASC (lexicographic)"
+    ],
+    "eligible_statuses": [
+      "active"
+    ],
+    "no_test": "Show active vacancies without match_score; order by publication date descending then vacancy_id ascending.",
+    "invalid_vacancy_weights": "Do not compute score; retain active vacancy in unscored section after scored vacancies.",
+    "filtering": "Only candidate-selected filters and vacancy availability; no exclusion based on test result.",
+    "swipe_behavior": {
+      "left": "save_and_open_vacancy",
+      "right": "skip_current_reel"
+    },
+    "display_label": "Відповідність інтересам",
+    "not_used_for": [
+      "employer_candidate_ranking",
+      "automatic_rejection",
+      "eligibility",
+      "probability_of_hiring"
+    ],
+    "privacy": "Keep answers and interest scores locally for candidate recommendations; never send to HR by default.",
+    "weight_validation": "All six parameter keys must exist; values must be finite numbers in [0,100]; total must equal 100 within 1e-8.",
+    "company_score": "No separate company score; each vacancy is ranked independently, even for the same employer."
+  },
+  "vacancy_schema_example": {
+    "vacancy_id": "string",
+    "company_id": "string",
+    "reel_id": "string",
+    "title": "string",
+    "status": "active|paused|closed",
+    "published_at": "ISO-8601 timestamp",
+    "interest_weights": {
+      "human": "number 0..100",
+      "technical": "number 0..100",
+      "symbolic": "number 0..100",
+      "artistic": "number 0..100",
+      "nature": "number 0..100",
+      "digital": "number 0..100"
+    }
+  },
+  "demo_vacancies": [
+    {
+      "vacancy_id": "demo_01",
+      "title": "Слюсар",
+      "company_id": "demo_company_a",
+      "reel_id": "demo_reel_01",
+      "status": "active",
+      "is_demo": true,
+      "interest_weights": {
+        "human": 5,
+        "technical": 85,
+        "symbolic": 10,
+        "artistic": 0,
+        "nature": 0,
+        "digital": 0
+      },
+      "published_at": "2026-12-12T09:00:00+02:00"
+    },
+    {
+      "vacancy_id": "demo_02",
+      "title": "Сантехнік",
+      "company_id": "demo_company_a",
+      "reel_id": "demo_reel_02",
+      "status": "active",
+      "is_demo": true,
+      "interest_weights": {
+        "human": 15,
+        "technical": 75,
+        "symbolic": 10,
+        "artistic": 0,
+        "nature": 0,
+        "digital": 0
+      },
+      "published_at": "2026-12-12T09:00:00+02:00"
+    },
+    {
+      "vacancy_id": "demo_03",
+      "title": "Продавець-консультант",
+      "company_id": "demo_company_b",
+      "reel_id": "demo_reel_03",
+      "status": "active",
+      "is_demo": true,
+      "interest_weights": {
+        "human": 75,
+        "technical": 0,
+        "symbolic": 15,
+        "artistic": 5,
+        "nature": 0,
+        "digital": 5
+      },
+      "published_at": "2026-12-12T09:00:00+02:00"
+    },
+    {
+      "vacancy_id": "demo_04",
+      "title": "Графічний дизайнер",
+      "company_id": "demo_company_c",
+      "reel_id": "demo_reel_04",
+      "status": "active",
+      "is_demo": true,
+      "interest_weights": {
+        "human": 5,
+        "technical": 0,
+        "symbolic": 5,
+        "artistic": 65,
+        "nature": 0,
+        "digital": 25
+      },
+      "published_at": "2026-12-12T09:00:00+02:00"
+    },
+    {
+      "vacancy_id": "demo_05",
+      "title": "Оператор цифрових систем",
+      "company_id": "demo_company_d",
+      "reel_id": "demo_reel_05",
+      "status": "active",
+      "is_demo": true,
+      "interest_weights": {
+        "human": 5,
+        "technical": 10,
+        "symbolic": 30,
+        "artistic": 0,
+        "nature": 0,
+        "digital": 55
+      },
+      "published_at": "2026-12-12T09:00:00+02:00"
+    },
+    {
+      "vacancy_id": "demo_06",
+      "title": "Флорист",
+      "company_id": "demo_company_e",
+      "reel_id": "demo_reel_06",
+      "status": "active",
+      "is_demo": true,
+      "interest_weights": {
+        "human": 15,
+        "technical": 0,
+        "symbolic": 5,
+        "artistic": 30,
+        "nature": 50,
+        "digital": 0
+      },
+      "published_at": "2026-12-12T09:00:00+02:00"
+    },
+    {
+      "vacancy_id": "demo_07",
+      "title": "Бухгалтер",
+      "company_id": "demo_company_f",
+      "reel_id": "demo_reel_07",
+      "status": "active",
+      "is_demo": true,
+      "interest_weights": {
+        "human": 10,
+        "technical": 0,
+        "symbolic": 75,
+        "artistic": 0,
+        "nature": 0,
+        "digital": 15
+      },
+      "published_at": "2026-12-12T09:00:00+02:00"
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "all_minimum",
+      "answers": {
+        "q01": "1",
+        "q02": "1",
+        "q03": "1",
+        "q04": "1",
+        "q05": "1",
+        "q06": "1",
+        "q07": "1",
+        "q08": "1",
+        "q09": "1",
+        "q10": "1",
+        "q11": "1",
+        "q12": "1",
+        "q13": "1",
+        "q14": "1",
+        "q15": "1",
+        "q16": "1",
+        "q17": "1",
+        "q18": "1",
+        "q19": "1",
+        "q20": "1",
+        "q21": "1",
+        "q22": "1",
+        "q23": "1",
+        "q24": "1"
+      },
+      "expected_interest_scores": {
+        "human": 0.0,
+        "technical": 0.0,
+        "symbolic": 0.0,
+        "artistic": 0.0,
+        "nature": 0.0,
+        "digital": 0.0
+      },
+      "expected_ranked_vacancies": [
+        {
+          "vacancy_id": "demo_01",
+          "title": "Слюсар",
+          "match_score": 0.0
+        },
+        {
+          "vacancy_id": "demo_02",
+          "title": "Сантехнік",
+          "match_score": 0.0
+        },
+        {
+          "vacancy_id": "demo_03",
+          "title": "Продавець-консультант",
+          "match_score": 0.0
+        },
+        {
+          "vacancy_id": "demo_04",
+          "title": "Графічний дизайнер",
+          "match_score": 0.0
+        },
+        {
+          "vacancy_id": "demo_05",
+          "title": "Оператор цифрових систем",
+          "match_score": 0.0
+        },
+        {
+          "vacancy_id": "demo_06",
+          "title": "Флорист",
+          "match_score": 0.0
+        },
+        {
+          "vacancy_id": "demo_07",
+          "title": "Бухгалтер",
+          "match_score": 0.0
+        }
+      ]
+    },
+    {
+      "id": "all_neutral",
+      "answers": {
+        "q01": "3",
+        "q02": "3",
+        "q03": "3",
+        "q04": "3",
+        "q05": "3",
+        "q06": "3",
+        "q07": "3",
+        "q08": "3",
+        "q09": "3",
+        "q10": "3",
+        "q11": "3",
+        "q12": "3",
+        "q13": "3",
+        "q14": "3",
+        "q15": "3",
+        "q16": "3",
+        "q17": "3",
+        "q18": "3",
+        "q19": "3",
+        "q20": "3",
+        "q21": "3",
+        "q22": "3",
+        "q23": "3",
+        "q24": "3"
+      },
+      "expected_interest_scores": {
+        "human": 50.0,
+        "technical": 50.0,
+        "symbolic": 50.0,
+        "artistic": 50.0,
+        "nature": 50.0,
+        "digital": 50.0
+      },
+      "expected_ranked_vacancies": [
+        {
+          "vacancy_id": "demo_01",
+          "title": "Слюсар",
+          "match_score": 50.0
+        },
+        {
+          "vacancy_id": "demo_02",
+          "title": "Сантехнік",
+          "match_score": 50.0
+        },
+        {
+          "vacancy_id": "demo_03",
+          "title": "Продавець-консультант",
+          "match_score": 50.0
+        },
+        {
+          "vacancy_id": "demo_04",
+          "title": "Графічний дизайнер",
+          "match_score": 50.0
+        },
+        {
+          "vacancy_id": "demo_05",
+          "title": "Оператор цифрових систем",
+          "match_score": 50.0
+        },
+        {
+          "vacancy_id": "demo_06",
+          "title": "Флорист",
+          "match_score": 50.0
+        },
+        {
+          "vacancy_id": "demo_07",
+          "title": "Бухгалтер",
+          "match_score": 50.0
+        }
+      ]
+    },
+    {
+      "id": "all_maximum",
+      "answers": {
+        "q01": "5",
+        "q02": "5",
+        "q03": "5",
+        "q04": "5",
+        "q05": "5",
+        "q06": "5",
+        "q07": "5",
+        "q08": "5",
+        "q09": "5",
+        "q10": "5",
+        "q11": "5",
+        "q12": "5",
+        "q13": "5",
+        "q14": "5",
+        "q15": "5",
+        "q16": "5",
+        "q17": "5",
+        "q18": "5",
+        "q19": "5",
+        "q20": "5",
+        "q21": "5",
+        "q22": "5",
+        "q23": "5",
+        "q24": "5"
+      },
+      "expected_interest_scores": {
+        "human": 100.0,
+        "technical": 100.0,
+        "symbolic": 100.0,
+        "artistic": 100.0,
+        "nature": 100.0,
+        "digital": 100.0
+      },
+      "expected_ranked_vacancies": [
+        {
+          "vacancy_id": "demo_01",
+          "title": "Слюсар",
+          "match_score": 100.0
+        },
+        {
+          "vacancy_id": "demo_02",
+          "title": "Сантехнік",
+          "match_score": 100.0
+        },
+        {
+          "vacancy_id": "demo_03",
+          "title": "Продавець-консультант",
+          "match_score": 100.0
+        },
+        {
+          "vacancy_id": "demo_04",
+          "title": "Графічний дизайнер",
+          "match_score": 100.0
+        },
+        {
+          "vacancy_id": "demo_05",
+          "title": "Оператор цифрових систем",
+          "match_score": 100.0
+        },
+        {
+          "vacancy_id": "demo_06",
+          "title": "Флорист",
+          "match_score": 100.0
+        },
+        {
+          "vacancy_id": "demo_07",
+          "title": "Бухгалтер",
+          "match_score": 100.0
+        }
+      ]
+    },
+    {
+      "id": "technical_and_digital",
+      "answers": {
+        "q01": "3",
+        "q02": "5",
+        "q03": "2",
+        "q04": "4",
+        "q05": "2",
+        "q06": "4",
+        "q07": "5",
+        "q08": "4",
+        "q09": "4",
+        "q10": "2",
+        "q11": "3",
+        "q12": "3",
+        "q13": "3",
+        "q14": "4",
+        "q15": "3",
+        "q16": "5",
+        "q17": "2",
+        "q18": "4",
+        "q19": "4",
+        "q20": "3",
+        "q21": "5",
+        "q22": "4",
+        "q23": "3",
+        "q24": "2"
+      },
+      "expected_interest_scores": {
+        "human": 62.5,
+        "technical": 93.75,
+        "symbolic": 62.5,
+        "artistic": 37.5,
+        "nature": 31.25,
+        "digital": 81.25
+      },
+      "expected_ranked_vacancies": [
+        {
+          "vacancy_id": "demo_01",
+          "title": "Слюсар",
+          "match_score": 89.0625
+        },
+        {
+          "vacancy_id": "demo_02",
+          "title": "Сантехнік",
+          "match_score": 85.9375
+        },
+        {
+          "vacancy_id": "demo_05",
+          "title": "Оператор цифрових систем",
+          "match_score": 75.9375
+        },
+        {
+          "vacancy_id": "demo_07",
+          "title": "Бухгалтер",
+          "match_score": 65.3125
+        },
+        {
+          "vacancy_id": "demo_03",
+          "title": "Продавець-консультант",
+          "match_score": 62.1875
+        },
+        {
+          "vacancy_id": "demo_04",
+          "title": "Графічний дизайнер",
+          "match_score": 50.9375
+        },
+        {
+          "vacancy_id": "demo_06",
+          "title": "Флорист",
+          "match_score": 39.375
+        }
+      ]
+    },
+    {
+      "id": "closed_vacancy_excluded",
+      "based_on": "technical_and_digital",
+      "vacancy_overrides": [
+        {
+          "vacancy_id": "demo_01",
+          "status": "closed"
+        }
+      ],
+      "expected_ranked_vacancies": [
+        {
+          "vacancy_id": "demo_02",
+          "title": "Сантехнік",
+          "match_score": 85.9375
+        },
+        {
+          "vacancy_id": "demo_05",
+          "title": "Оператор цифрових систем",
+          "match_score": 75.9375
+        },
+        {
+          "vacancy_id": "demo_07",
+          "title": "Бухгалтер",
+          "match_score": 65.3125
+        },
+        {
+          "vacancy_id": "demo_03",
+          "title": "Продавець-консультант",
+          "match_score": 62.1875
+        },
+        {
+          "vacancy_id": "demo_04",
+          "title": "Графічний дизайнер",
+          "match_score": 50.9375
+        },
+        {
+          "vacancy_id": "demo_06",
+          "title": "Флорист",
+          "match_score": 39.375
+        }
+      ]
+    }
+  ]
+}
