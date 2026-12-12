@@ -100,3 +100,25 @@
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --safe-top: env(safe-area-inset-top, 0px);
 }
+
+/* Різдвяна тема: вмикається атрибутом data-theme (useChristmasTheme) */
+:root[data-theme='christmas'] {
+  --color-primary: #b91c1c;
+  --color-primary-hover: #991b1b;
+  --color-primary-soft: #fef2f2;
+  --color-primary-border: #fecaca;
+  --color-accent-lime: #f5c542; /* золото під темний текст */
+  --color-accent-lime-hover: #e5b32e;
+
+  --color-bg-outer: #e9f2ec;
+  --color-bg-app: #fafaf8;
+  --color-bg-dark: #0d261a;
+  --color-bg-muted: #eef3ef;
+  --color-border: #dce7df;
+
+  --gradient-reel: linear-gradient(180deg, #166534 0%, #0f3923 48%, #091911 100%);
+  --gradient-onboarding: linear-gradient(180deg, #991b1b 0%, #14532d 100%);
+
+  /* Видно і на світлих, і на темних екранах */
+  --color-snow: #b4d2e8;
+}

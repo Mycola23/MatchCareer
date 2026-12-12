@@ -42,7 +42,11 @@ export function FavoriteCard({ item: { vacancy, matchScore, matchTier }, viewSta
 
       <div className={styles.badges}>
         <Badge variant={status.variant}>{status.label}</Badge>
-        {matchScore !== null && <Badge variant={MATCH_TIER_BADGES[matchTier ?? 'base']}>Відповідність інтересам: {Math.round(matchScore)}%</Badge>}
+        {matchScore !== null && (
+          <Badge variant={MATCH_TIER_BADGES[matchTier ?? 'base']}>
+            Відповідність інтересам: {Math.round(matchScore)}%
+          </Badge>
+        )}
       </div>
     </article>
   );

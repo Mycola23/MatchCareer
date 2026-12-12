@@ -4,8 +4,9 @@ import { ReelCard } from '@/components/reels/ReelCard';
 import { ReelsEmptyState } from '@/components/reels/ReelsEmptyState';
 import { ReelsFilterSheet } from '@/components/reels/ReelsFilterSheet';
 import { ReelsHintModal } from '@/components/reels/ReelsHintModal';
+import { SantaDreamOverlay } from '@/components/reels/SantaDreamOverlay';
 import { Button } from '@/components/ui/Button';
-import { DEFAULT_REELS_FILTERS } from '@/constants/reels';
+import { DEFAULT_REELS_FILTERS, SANTA_SKIP_THRESHOLD } from '@/constants/reels';
 import { ROUTES } from '@/constants/routes';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
@@ -14,8 +15,15 @@ import { useMatchFeed } from '@/hooks/useMatchFeed';
 import { useReelsKeyboard } from '@/hooks/useReelsKeyboard';
 import { useSwipeGesture } from '@/hooks/useSwipeGesture';
 import { MOCK_VACANCIES } from '@/mocks/vacancies';
-import { selectCompletedTest, selectDismissedIds, selectHasSeenReelsHint, selectLikedIds } from '@/store/selectors';
-import { markReelsHintSeen, resetDismissed } from '@/store/slices/candidateSlice';
+import {
+  selectCompletedTest,
+  selectConsecutiveSkips,
+  selectDismissedIds,
+  selectHasSeenReelsHint,
+  selectIsChristmasTheme,
+  selectLikedIds,
+} from '@/store/selectors';
+import { markReelsHintSeen, resetConsecutiveSkips, resetDismissed } from '@/store/slices/candidateSlice';
 import type { ReelsFilters, SwipeDirection } from '@/types/reels';
 import { applyReelsFilters, getAvailableCities, hasActiveFilters } from '@/utils/reelsFilters';
 import styles from './ReelsPage.module.css';
@@ -30,6 +38,8 @@ export function ReelsPage() {
   const dismissedIds = useAppSelector(selectDismissedIds);
   const hasCompletedTest = useAppSelector(selectCompletedTest);
   const hasSeenReelsHint = useAppSelector(selectHasSeenReelsHint);
+  const isChristmas = useAppSelector(selectIsChristmasTheme);
+  const consecutiveSkips = useAppSelector(selectConsecutiveSkips);
   const [filters, setFilters] = useState(DEFAULT_REELS_FILTERS);
   const [isFilterOpen, setFilterOpen] = useState(false);
 
@@ -39,7 +49,8 @@ export function ReelsPage() {
   const [current, next] = visible;
 
   const isHintOpen = !hasSeenReelsHint && unseen.length > 0;
-  const isOverlayOpen = isHintOpen || isFilterOpen;
+  const isSantaOpen = isChristmas && consecutiveSkips > SANTA_SKIP_THRESHOLD;
+  const isOverlayOpen = isHintOpen || isFilterOpen || isSantaOpen;
   const { exitDirection, startExit } = useCardExit();
 
   const act = (direction: SwipeDirection) => {
@@ -56,6 +67,8 @@ export function ReelsPage() {
   useReelsKeyboard({ enabled: !isOverlayOpen, onLike: like, onDismiss: dismiss });
 
   const closeFilters = useCallback(() => setFilterOpen(false), []);
+  // Стабільне посилання, щоб таймер Санти не перезапускався при рендерах
+  const closeSanta = useCallback(() => dispatch(resetConsecutiveSkips()), [dispatch]);
   const applyFilters = (nextFilters: ReelsFilters) => {
     setFilters(nextFilters);
     closeFilters();
@@ -73,7 +86,10 @@ export function ReelsPage() {
     }
 
     return (
-      <ReelsEmptyState title="Ти переглянув(-ла) усі професії у стрічці" hint="Збережені професії чекають на тебе в Обраному.">
+      <ReelsEmptyState
+        title="Ти переглянув(-ла) усі професії у стрічці"
+        hint="Збережені професії чекають на тебе в Обраному."
+      >
         {dismissedIds.length > 0 && (
           <Button variant="lime" fullWidth onClick={() => dispatch(resetDismissed())}>
             Переглянути пропущені знову
@@ -115,7 +131,10 @@ export function ReelsPage() {
       </div>
 
       {isHintOpen && <ReelsHintModal onClose={() => dispatch(markReelsHintSeen())} />}
-      {isFilterOpen && <ReelsFilterSheet filters={filters} cities={CITIES} onApply={applyFilters} onClose={closeFilters} />}
+      {isSantaOpen && <SantaDreamOverlay onClose={closeSanta} />}
+      {isFilterOpen && (
+        <ReelsFilterSheet filters={filters} cities={CITIES} onApply={applyFilters} onClose={closeFilters} />
+      )}
     </div>
   );
 }

@@ -12,4 +12,7 @@ export interface CandidateState {
   likedIds: string[];
   dismissedIds: string[];
   applications: ApplicationRecord[];
+  isChristmasTheme: boolean;
+  /** Пропуски підряд у Reels; лайк або повернення пропущених обнуляє */
+  consecutiveSkips: number;
 }

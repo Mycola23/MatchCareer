@@ -16,6 +16,12 @@ export const SWIPE = {
 /** Тривалість вильоту картки; збігається з --duration-reel-exit */
 export const REEL_EXIT_MS = 220;
 
+/** Санта зʼявляється, коли пропусків підряд більше за поріг */
+export const SANTA_SKIP_THRESHOLD = 5;
+export const SANTA_OVERLAY_DURATION_MS = 5000;
+export const SANTA_IMAGE_SRC = '/images/santa-dream-connect.jpeg';
+export const SANTA_LABEL = 'Час для коннекту мрії';
+
 export const NO_EXPERIENCE_TAG = 'Без досвіду';
 
 export const DEFAULT_REELS_FILTERS: ReelsFilters = {

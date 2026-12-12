@@ -1,0 +1,88 @@
+/* Поверх картки, нижньої навігації та снігу */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  max-width: var(--app-max-width);
+  margin-inline: auto;
+  overflow: hidden;
+  background-color: var(--color-bg-dark);
+  animation: appear var(--transition-base);
+}
+
+.content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-width: 0;
+  padding: var(--space-xl) var(--space-lg);
+  color: var(--color-text-inverse);
+  text-align: center;
+}
+
+.content:focus-visible {
+  outline-color: var(--color-accent-lime);
+  outline-offset: calc(-1 * var(--space-sm));
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+/* Розчиняє краї та м’яко об’єднує фон і зображення в єдине полотно */
+.vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 56px 18px var(--color-bg-dark),
+    inset 0 -36px 48px -12px var(--color-bg-dark);
+  background: linear-gradient(180deg, var(--color-bg-dark) 0%, transparent 10%, transparent 90%, var(--color-bg-dark) 100%);
+}
+
+.fallback {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-lg);
+  color: var(--color-accent-lime);
+}
+
+.label {
+  position: relative;
+  z-index: 2;
+  margin-top: 10%;
+  max-width: 280px;
+  color: var(--color-accent-lime);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  text-shadow:
+    0 2px 14px var(--color-bg-dark),
+    0 0 28px var(--color-bg-dark);
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    animation: none;
+  }
+}

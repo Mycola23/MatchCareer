@@ -14,13 +14,18 @@ export const selectCandidateProfile = selectCareerDna;
 export const selectLikedIds = (state: RootState) => state.candidate.likedIds;
 export const selectDismissedIds = (state: RootState) => state.candidate.dismissedIds;
 export const selectApplications = (state: RootState) => state.candidate.applications;
+export const selectIsChristmasTheme = (state: RootState) => state.candidate.isChristmasTheme;
+export const selectConsecutiveSkips = (state: RootState) => state.candidate.consecutiveSkips;
 
 /** Тест пройдено ⇔ є результат (окремого прапорця немає — без дублювання стану) */
 export const selectCompletedTest = (state: RootState) => state.candidate.careerDna !== null;
 
 /** Похідний результат: сортування, displayPercent, hasEqualScores */
-export const selectCareerDnaResult = createSelector([selectCareerDna], scores => (scores === null ? null : buildCareerDnaResult(scores)));
+export const selectCareerDnaResult = createSelector([selectCareerDna], (scores) =>
+  scores === null ? null : buildCareerDnaResult(scores),
+);
 
 export const selectIsLiked = (id: string) => (state: RootState) => state.candidate.likedIds.includes(id);
 
-export const selectIsApplied = (id: string) => (state: RootState) => state.candidate.applications.some(application => application.vacancyId === id);
+export const selectIsApplied = (id: string) => (state: RootState) =>
+  state.candidate.applications.some((application) => application.vacancyId === id);

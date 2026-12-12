@@ -13,6 +13,8 @@ export const initialCandidateState: CandidateState = {
   likedIds: [],
   dismissedIds: [],
   applications: [],
+  isChristmasTheme: true,
+  consecutiveSkips: 0,
 };
 
 const candidateSlice = createSlice({
@@ -45,6 +47,11 @@ const candidateSlice = createSlice({
       state.careerDna = null;
     },
 
+    // --- Тема ---
+    toggleChristmasTheme(state) {
+      state.isChristmasTheme = !state.isChristmasTheme;
+    },
+
     // --- Reels / Обране ---
     markReelsHintSeen(state) {
       state.hasSeenReelsHint = true;
@@ -52,25 +59,32 @@ const candidateSlice = createSlice({
     likeVacancy(state, action: PayloadAction<string>) {
       const id = action.payload;
       if (!state.likedIds.includes(id)) state.likedIds.push(id);
-      state.dismissedIds = state.dismissedIds.filter(item => item !== id);
+      state.dismissedIds = state.dismissedIds.filter((item) => item !== id);
+      state.consecutiveSkips = 0;
     },
     unlikeVacancy(state, action: PayloadAction<string>) {
-      state.likedIds = state.likedIds.filter(item => item !== action.payload);
+      state.likedIds = state.likedIds.filter((item) => item !== action.payload);
     },
     dismissVacancy(state, action: PayloadAction<string>) {
       const id = action.payload;
       if (!state.dismissedIds.includes(id)) state.dismissedIds.push(id);
+      state.consecutiveSkips += 1;
     },
     /** «Переглянути пропущені знову» */
     resetDismissed(state) {
       state.dismissedIds = [];
+      state.consecutiveSkips = 0;
+    },
+    /** Санту показано */
+    resetConsecutiveSkips(state) {
+      state.consecutiveSkips = 0;
     },
 
     // --- Відгуки ---
     submitApplication(state, action: PayloadAction<ApplicationRecord>) {
       // Один відгук на вакансію: повторний (напр. подвійний клік) ігнорується
       const { vacancyId } = action.payload;
-      if (state.applications.some(application => application.vacancyId === vacancyId)) return;
+      if (state.applications.some((application) => application.vacancyId === vacancyId)) return;
       state.applications.unshift(action.payload);
     },
 
@@ -93,6 +107,8 @@ export const {
   unlikeVacancy,
   dismissVacancy,
   resetDismissed,
+  resetConsecutiveSkips,
+  toggleChristmasTheme,
   submitApplication,
   resetAll,
 } = candidateSlice.actions;

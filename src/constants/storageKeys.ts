@@ -3,4 +3,4 @@ export const STORAGE_KEYS = {
 } as const;
 
 /** Збільшуй при зміні форми CandidateState, щоб відкинути застарілі дані */
-export const STORAGE_VERSION = 3;
+export const STORAGE_VERSION = 4;

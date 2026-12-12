@@ -3,14 +3,15 @@ import { CareerDnaOverview } from '@/components/careerDna/CareerDnaOverview';
 import { ScreenLayout } from '@/components/layout/ScreenLayout';
 import { ProfileDataBlock } from '@/components/profile/ProfileDataBlock';
 import { ProfileStats } from '@/components/profile/ProfileStats';
+import { ThemeToggleCard } from '@/components/profile/ThemeToggleCard';
 import { Button } from '@/components/ui/Button';
 import { PROFILE_COPY } from '@/constants/account';
 import { ROUTES } from '@/constants/routes';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
 import { useFavoriteVacancies } from '@/hooks/useFavoriteVacancies';
-import { selectApplications, selectCareerDnaResult } from '@/store/selectors';
-import { resetAll, resetTest } from '@/store/slices/candidateSlice';
+import { selectApplications, selectCareerDnaResult, selectIsChristmasTheme } from '@/store/selectors';
+import { resetAll, resetTest, toggleChristmasTheme } from '@/store/slices/candidateSlice';
 import styles from './ProfilePage.module.css';
 
 export function ProfilePage() {
@@ -19,6 +20,7 @@ export function ProfilePage() {
   const favorites = useFavoriteVacancies();
   const applications = useAppSelector(selectApplications);
   const result = useAppSelector(selectCareerDnaResult);
+  const isChristmas = useAppSelector(selectIsChristmasTheme);
 
   const handleRetake = () => {
     dispatch(resetTest());
@@ -28,6 +30,7 @@ export function ProfilePage() {
   return (
     <ScreenLayout title={PROFILE_COPY.title}>
       <ProfileStats favoritesCount={favorites.length} applicationsCount={applications.length} />
+      <ThemeToggleCard isChristmas={isChristmas} onToggle={() => dispatch(toggleChristmasTheme())} />
 
       {result === null ? (
         <section className={styles.intro}>

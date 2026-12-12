@@ -34,4 +34,5 @@ export const PROFILE_COPY = {
   confirmDetails: 'Обране, відгуки та результат тесту буде видалено без можливості відновлення.',
   confirm: 'Так, очистити',
   cancel: 'Скасувати',
+  christmasTheme: 'Різдвяна тема',
 } as const;

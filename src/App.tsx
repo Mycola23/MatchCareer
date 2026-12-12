@@ -1,6 +1,7 @@
 import { Outlet, Route, Routes } from 'react-router-dom';
 import { MobileLayout } from '@/components/layout/MobileLayout';
 import { ROUTES } from '@/constants/routes';
+import { useChristmasTheme } from '@/hooks/useChristmasTheme';
 import { ApplicationsPage } from '@/pages/ApplicationsPage';
 import { ApplyPage } from '@/pages/ApplyPage';
 import { CareerDnaPage } from '@/pages/CareerDnaPage';
@@ -13,6 +14,8 @@ import { ReelsPage } from '@/pages/ReelsPage';
 import { VacancyPage } from '@/pages/VacancyPage';
 
 export function App() {
+  useChristmasTheme();
+
   return (
     <Routes>
       {/* Екрани без нижньої навігації */}

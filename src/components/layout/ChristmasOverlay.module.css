@@ -1,0 +1,31 @@
+/* fixed: сніг видно у вікні незалежно від прокрутки, у межах ширини застосунку */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  max-width: var(--app-max-width);
+  margin-inline: auto;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.flake {
+  position: absolute;
+  top: calc(-1 * var(--space-md));
+  border-radius: var(--radius-pill);
+  background-color: var(--color-snow);
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translate3d(var(--drift), calc(100dvh + var(--space-xl)), 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}
