@@ -12,9 +12,7 @@
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
-  transition:
-    transform var(--transition-base),
-    opacity var(--transition-base);
+  transition: transform var(--transition-base), opacity var(--transition-base);
 }
 
 .card :focus-visible {
@@ -30,9 +28,7 @@
 .exitRight {
   opacity: 0;
   pointer-events: none;
-  transition:
-    transform var(--duration-reel-exit) ease-in,
-    opacity var(--duration-reel-exit) ease-in;
+  transition: transform var(--duration-reel-exit) ease-in, opacity var(--duration-reel-exit) ease-in;
 }
 .exitLeft {
   transform: translateX(-120%) rotate(-14deg);
@@ -208,19 +204,6 @@
   gap: var(--space-sm);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
-}
-
-.avatar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-accent-lime);
-  color: var(--color-text-on-lime);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
 }
 
 .title {

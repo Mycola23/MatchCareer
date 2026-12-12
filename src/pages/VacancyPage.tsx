@@ -56,6 +56,7 @@ function VacancyDetails({ vacancy }: { vacancy: VacancyItem }) {
       <div className={styles.content}>
         <VacancyHero
           companyName={vacancy.companyName}
+          logoUrl={vacancy.companyLogoLink}
           title={vacancy.title}
           viewState={viewState}
           matchScore={matchScore}
@@ -64,7 +65,7 @@ function VacancyDetails({ vacancy }: { vacancy: VacancyItem }) {
         />
         <VacancyMetaGrid vacancy={vacancy} />
         <VacancyAccordion title={VACANCY_SECTION_TITLES.about} defaultOpen>
-          <p>{vacancy.aboutCompany}</p>
+          <p className={styles.about}>{vacancy.aboutCompany}</p>
         </VacancyAccordion>
         <VacancyAccordion title={VACANCY_SECTION_TITLES.duties} defaultOpen>
           <ul className={styles.duties}>

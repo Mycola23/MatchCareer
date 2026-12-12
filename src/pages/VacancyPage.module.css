@@ -17,3 +17,8 @@
   gap: var(--space-xs);
   padding-left: var(--space-md);
 }
+
+/* Кожен пункт «Про компанію» з нового рядка */
+.about {
+  white-space: pre-line;
+}

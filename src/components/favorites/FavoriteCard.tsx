@@ -1,12 +1,12 @@
 import { Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/Badge';
+import { CompanyAvatar } from '@/components/ui/CompanyAvatar';
 import { FAVORITES_COPY } from '@/constants/account';
 import { buildVacancyPath } from '@/constants/routes';
 import { MATCH_TIER_BADGES, VACANCY_STATUS_BADGES } from '@/constants/vacancy';
 import type { RankedVacancy } from '@/types/matching';
 import type { VacancyViewState } from '@/types/vacancy';
-import { getInitials } from '@/utils/formatters';
 import styles from './FavoriteCard.module.css';
 
 interface FavoriteCardProps {
@@ -25,9 +25,7 @@ export function FavoriteCard({ item: { vacancy, matchScore, matchTier }, viewSta
   return (
     <article className={styles.card}>
       <div className={styles.company}>
-        <span className={styles.avatar} aria-hidden="true">
-          {getInitials(vacancy.companyName)}
-        </span>
+        <CompanyAvatar companyName={vacancy.companyName} logoUrl={vacancy.companyLogoLink} />
         <span className={styles.companyName}>{vacancy.companyName}</span>
         <button type="button" className={styles.heart} onClick={onRemove} aria-label={FAVORITES_COPY.remove}>
           <Heart size={20} fill="currentColor" aria-hidden="true" />
@@ -40,15 +38,11 @@ export function FavoriteCard({ item: { vacancy, matchScore, matchTier }, viewSta
         </Link>
       </h2>
 
-      <p className={styles.meta}>{[vacancy.city, vacancy.salaryRange].filter(Boolean).join(' · ')}</p>
+      <p className={styles.meta}>{[vacancy.city, vacancy.salaryCardLabel || vacancy.salaryRange].filter(Boolean).join(' · ')}</p>
 
       <div className={styles.badges}>
         <Badge variant={status.variant}>{status.label}</Badge>
-        {matchScore !== null && (
-          <Badge variant={MATCH_TIER_BADGES[matchTier ?? 'base']}>
-            Відповідність інтересам: {Math.round(matchScore)}%
-          </Badge>
-        )}
+        {matchScore !== null && <Badge variant={MATCH_TIER_BADGES[matchTier ?? 'base']}>Відповідність інтересам: {Math.round(matchScore)}%</Badge>}
       </div>
     </article>
   );

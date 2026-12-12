@@ -3,7 +3,7 @@
  * Запуск: npm run check:quiz  (завершується помилкою, якщо є розбіжності)
  */
 import { PARAMETER_IDS } from '@/constants/quiz';
-import { MOCK_VACANCIES } from '@/mocks/vacancies';
+import { MOCK_VACANCIES, toVacancyItem } from '@/mocks/vacancies';
 import { QUIZ_PARAMETERS, QUIZ_QUESTIONS, QUIZ_SPEC } from '@/mocks/quizQuestions';
 import type { VacancyItem } from '@/types/matching';
 import type { InterestScores } from '@/types/quiz';
@@ -51,13 +51,16 @@ function applyOverrides(vacancies: VacancyItem[], overrides: QuizTestCase['vacan
   });
 }
 
+// test_cases завжди перевіряються на demo_vacancies з JSON, а не на реальних вакансіях стрічки
+const DEMO_VACANCIES = QUIZ_SPEC.demo_vacancies.map(toVacancyItem);
+
 // ---------- 0. Дані ----------
-console.log(`\nДані: ${QUIZ_QUESTIONS.length} питань, ${MOCK_VACANCIES.length} вакансій, ${QUIZ_SPEC.test_cases.length} test_cases`);
+console.log(`\nДані: ${QUIZ_QUESTIONS.length} питань, ${DEMO_VACANCIES.length} вакансій, ${QUIZ_SPEC.test_cases.length} test_cases`);
 check(
   'parameters у JSON = 6 очікуваних напрямів',
   QUIZ_PARAMETERS.length === PARAMETER_IDS.length && PARAMETER_IDS.every((id) => QUIZ_PARAMETERS.some((p) => p.id === id)),
 );
-check('ваги всіх demo-вакансій валідні (6 ключів, сума 100)', MOCK_VACANCIES.every((v) => validateInterestWeights(v.interestWeights)));
+check('ваги всіх demo-вакансій валідні (6 ключів, сума 100)', DEMO_VACANCIES.every((v) => validateInterestWeights(v.interestWeights)));
 check('невалідні ваги відхиляються', !validateInterestWeights({ human: 50, technical: 49 }) && !validateInterestWeights({ human: 101, technical: -1, symbolic: 0, artistic: 0, nature: 0, digital: 0 }));
 
 // ---------- 1. Синтетичні перевірки формули ----------
@@ -125,7 +128,7 @@ for (const testCase of QUIZ_SPEC.test_cases) {
       check('профіль для матчингу', false, 'немає ні answers, ні expected_interest_scores');
       continue;
     }
-    const feed = getRankedReelsFeed(scores, applyOverrides(MOCK_VACANCIES, testCase.vacancy_overrides));
+    const feed = getRankedReelsFeed(scores, applyOverrides(DEMO_VACANCIES, testCase.vacancy_overrides));
     const expected = testCase.expected_ranked_vacancies;
 
     check('порядок вакансій', feed.map((r) => r.vacancy.id).join() === expected.map((e) => e.vacancy_id).join(), `${feed.map((r) => r.vacancy.id).join()} ≠ ${expected.map((e) => e.vacancy_id).join()}`);
@@ -139,15 +142,24 @@ for (const testCase of QUIZ_SPEC.test_cases) {
 
 // ---------- 3. Сортування й фільтри ----------
 console.log('\nСортування без тесту та невалідні ваги');
-const noTest = getRankedReelsFeed(null, MOCK_VACANCIES);
+const noTest = getRankedReelsFeed(null, DEMO_VACANCIES);
 check('без тесту: matchScore відсутній', noTest.every((r) => r.matchScore === null));
-check('без тесту: publishedAt DESC → id ASC', noTest.map((r) => r.vacancy.id).join() === [...MOCK_VACANCIES].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || (a.id < b.id ? -1 : 1)).map((v) => v.id).join());
+check('без тесту: publishedAt DESC → id ASC', noTest.map((r) => r.vacancy.id).join() === [...DEMO_VACANCIES].sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || (a.id < b.id ? -1 : 1)).map((v) => v.id).join());
 const withBroken = getRankedReelsFeed(maxScores, [
-  { ...MOCK_VACANCIES[0], id: 'broken', interestWeights: { ...MOCK_VACANCIES[0].interestWeights, human: 50 } },
-  ...MOCK_VACANCIES,
+  { ...DEMO_VACANCIES[0], id: 'broken', interestWeights: { ...DEMO_VACANCIES[0].interestWeights, human: 50 } },
+  ...DEMO_VACANCIES,
 ]);
 check('невалідні ваги → після відсортованих, без скору', withBroken[withBroken.length - 1].vacancy.id === 'broken' && withBroken[withBroken.length - 1].matchScore === null);
-check('closed/paused виключені', getRankedReelsFeed(maxScores, MOCK_VACANCIES.map((v, i) => ({ ...v, status: i === 0 ? 'paused' : 'closed' }))).length === 0);
+check('closed/paused виключені', getRankedReelsFeed(maxScores, DEMO_VACANCIES.map((v, i) => ({ ...v, status: i === 0 ? 'paused' : 'closed' }))).length === 0);
+
+// ---------- 4. real_vacancies.json (лише попередження, на результат не впливає) ----------
+console.log(`\nreal_vacancies.json: ${MOCK_VACANCIES.length} вакансій`);
+const invalidReal = MOCK_VACANCIES.filter((v) => !validateInterestWeights(v.interestWeights)).map((v) => v.id);
+const duplicateReal = MOCK_VACANCIES.map((v) => v.id).filter((id, i, ids) => ids.indexOf(id) !== i);
+if (invalidReal.length > 0) console.log(`  ⚠ невалідні ваги: ${invalidReal.join(', ')}`);
+if (duplicateReal.length > 0) console.log(`  ⚠ повтори vacancy_id: ${duplicateReal.join(', ')}`);
+const mediaPaths = MOCK_VACANCIES.flatMap((v) => [v.companyLogoLink, v.reelLink]).filter(Boolean);
+console.log(`  файли, які мають бути в public/:\n${[...new Set(mediaPaths)].sort().map((path) => `    ${path}`).join('\n')}`);
 
 // ---------- Підсумок ----------
 console.log(`\nПройдено: ${passed}, пропущено: ${skipped.length}, помилок: ${failures.length}`);

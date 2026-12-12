@@ -15,6 +15,13 @@ export interface VacancyUiDetails {
   tags: string[];
   videoUrl: string;
   posterUrl: string;
+  companySubtitle?: string;
+  companyLogoLink?: string;
+  reelLink?: string;
+  /** Коротший текст зарплати для карток */
+  salaryCardLabel?: string;
+  contactPhone?: string;
+  expectations?: string[];
 }
 
 export interface VacancyItem extends VacancyUiDetails {

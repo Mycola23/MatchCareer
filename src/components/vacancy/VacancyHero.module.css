@@ -10,20 +10,6 @@
   gap: var(--space-sm);
 }
 
-.avatar {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-pill);
-  background-color: var(--color-accent-lime);
-  color: var(--color-text-on-lime);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-}
-
 .companyName {
   flex: 1;
   min-width: 0;

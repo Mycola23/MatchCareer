@@ -11,6 +11,8 @@ export interface DemoVacancyRecord {
   is_demo: boolean;
   interest_weights: ParameterMap;
   published_at: string;
+  company_logo_link?: string;
+  reel_link?: string;
 }
 
 export interface QuizTestCase {

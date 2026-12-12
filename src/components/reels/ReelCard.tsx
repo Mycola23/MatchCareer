@@ -1,10 +1,10 @@
 import { ChevronUp, Pause, Play, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { useRef, useState, type PointerEvent, type SyntheticEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { CompanyAvatar } from '@/components/ui/CompanyAvatar';
 import { buildVacancyPath } from '@/constants/routes';
 import type { RankedVacancy } from '@/types/matching';
 import type { SwipeDirection } from '@/types/reels';
-import { getInitials } from '@/utils/formatters';
 import { MatchBadge } from './MatchBadge';
 import styles from './ReelCard.module.css';
 
@@ -44,16 +44,19 @@ export function ReelCard({
   const [isPaused, setPaused] = useState(false);
   const [isMuted, setMuted] = useState(true);
   const [videoProgress, setVideoProgress] = useState(0);
-  const hasVideo = vacancy.videoUrl !== '';
+  const [hasVideoError, setVideoError] = useState(false);
+  const videoUrl = vacancy.reelLink || vacancy.videoUrl;
+  // Без файла або з помилкою завантаження лишається демо-градієнт
+  const hasVideo = videoUrl !== '' && !hasVideoError;
+  const salary = vacancy.salaryCardLabel || vacancy.salaryRange;
 
   const togglePause = () => {
     const video = videoRef.current;
-    if (video) {
-      // play() відхиляється, якщо браузер блокує відтворення
-      if (isPaused) video.play().catch(() => setPaused(true));
-      else video.pause();
-    }
-    setPaused(!isPaused);
+    // Для відео стан кнопки оновлюють події play/pause
+    if (!video) setPaused(!isPaused);
+    // play() відхиляється, якщо браузер блокує відтворення
+    else if (video.paused) video.play().catch(() => setPaused(true));
+    else video.pause();
   };
 
   const updateProgress = (event: SyntheticEvent<HTMLVideoElement>) => {
@@ -62,21 +65,29 @@ export function ReelCard({
   };
 
   const exitClass = exitDirection === null ? '' : exitDirection === 'left' ? styles.exitLeft : styles.exitRight;
-  const dragStyle = exitDirection === null ? { transform: `translateX(${offsetX}px) rotate(${rotation}deg)` } : undefined;
+  const dragStyle =
+    exitDirection === null ? { transform: `translateX(${offsetX}px) rotate(${rotation}deg)` } : undefined;
 
   return (
-    <article className={`${styles.card} ${isDragging ? styles.dragging : ''} ${exitClass}`} style={dragStyle} {...swipeHandlers}>
+    <article
+      className={`${styles.card} ${isDragging ? styles.dragging : ''} ${exitClass}`}
+      style={dragStyle}
+      {...swipeHandlers}
+    >
       {hasVideo ? (
         <video
           ref={videoRef}
           className={styles.video}
-          src={vacancy.videoUrl}
+          src={videoUrl}
           poster={vacancy.posterUrl || undefined}
           autoPlay
           loop
           playsInline
           muted={isMuted}
           onTimeUpdate={updateProgress}
+          onPlay={() => setPaused(false)}
+          onPause={() => setPaused(true)}
+          onError={() => setVideoError(true)}
         />
       ) : (
         <div className={styles.demoBackground} aria-hidden="true" />
@@ -94,7 +105,12 @@ export function ReelCard({
         <div className={styles.toolbar}>
           {!hasVideo && <span className={styles.demoLabel}>ДЕМО-ВІДЕО · 9:16</span>}
           <div className={styles.controls}>
-            <button type="button" className={styles.control} onClick={togglePause} aria-label={isPaused ? 'Відтворити' : 'Пауза'}>
+            <button
+              type="button"
+              className={styles.control}
+              onClick={togglePause}
+              aria-label={isPaused ? 'Відтворити' : 'Пауза'}
+            >
               {isPaused ? <Play size={20} aria-hidden="true" /> : <Pause size={20} aria-hidden="true" />}
             </button>
             <button
@@ -117,10 +133,16 @@ export function ReelCard({
         </div>
       </header>
 
-      <span className={`${styles.stamp} ${styles.stampLike} ${stamp === 'left' ? styles.stampVisible : ''}`} aria-hidden="true">
+      <span
+        className={`${styles.stamp} ${styles.stampLike} ${stamp === 'left' ? styles.stampVisible : ''}`}
+        aria-hidden="true"
+      >
         ❤️ Подобається
       </span>
-      <span className={`${styles.stamp} ${styles.stampSkip} ${stamp === 'right' ? styles.stampVisible : ''}`} aria-hidden="true">
+      <span
+        className={`${styles.stamp} ${styles.stampSkip} ${stamp === 'right' ? styles.stampVisible : ''}`}
+        aria-hidden="true"
+      >
         ✕ Пропустити
       </span>
 
@@ -129,9 +151,7 @@ export function ReelCard({
           <MatchBadge matchScore={matchScore} matchTier={matchTier} hasCompletedTest={hasCompletedTest} />
 
           <div className={styles.company}>
-            <span className={styles.avatar} aria-hidden="true">
-              {getInitials(vacancy.companyName)}
-            </span>
+            <CompanyAvatar companyName={vacancy.companyName} logoUrl={vacancy.companyLogoLink} />
             <span>{vacancy.companyName}</span>
           </div>
 
@@ -139,12 +159,12 @@ export function ReelCard({
 
           <p className={styles.meta}>
             {vacancy.city && <span>{vacancy.city}</span>}
-            {vacancy.city && vacancy.salaryRange && <span aria-hidden="true">·</span>}
-            {vacancy.salaryRange && <span className={styles.salary}>{vacancy.salaryRange}</span>}
+            {vacancy.city && salary && <span aria-hidden="true">·</span>}
+            {salary && <span className={styles.salary}>{salary}</span>}
           </p>
 
           <ul className={styles.tags}>
-            {vacancy.tags.map(tag => (
+            {vacancy.tags.map((tag) => (
               <li key={tag} className={styles.tag}>
                 {tag}
               </li>
