@@ -12,7 +12,9 @@
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
-  transition: transform var(--transition-base), opacity var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
 }
 
 .card :focus-visible {
@@ -28,7 +30,9 @@
 .exitRight {
   opacity: 0;
   pointer-events: none;
-  transition: transform var(--duration-reel-exit) ease-in, opacity var(--duration-reel-exit) ease-in;
+  transition:
+    transform var(--duration-reel-exit) ease-in,
+    opacity var(--duration-reel-exit) ease-in;
 }
 .exitLeft {
   transform: translateX(-120%) rotate(-14deg);
@@ -188,8 +192,7 @@
 }
 
 .bottom {
-  gap: var(--space-md);
-  padding: 0 var(--space-md) var(--space-md);
+  padding: 0 var(--space-md) var(--space-sm);
 }
 
 .info {
@@ -260,45 +263,4 @@
   min-height: var(--touch-target);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.action {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  border-radius: var(--radius-pill);
-  transition: background-color var(--transition-fast);
-}
-
-.like {
-  background-color: var(--color-accent-lime);
-  color: var(--color-text-on-lime);
-}
-.like:hover {
-  background-color: var(--color-accent-lime-hover);
-}
-
-.skip {
-  background-color: var(--color-bg-dark);
-  border: 1px solid var(--color-glass-hover);
-  color: var(--color-text-inverse);
-}
-.skip:hover {
-  background-color: var(--color-glass);
-}
-
-.swipeHint {
-  flex: 1;
-  text-align: center;
-  font-size: var(--font-size-xs);
-  color: var(--color-text-on-dark-muted);
 }

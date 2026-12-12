@@ -15,7 +15,7 @@ export function ReelsHintModal({ onClose }: ReelsHintModalProps) {
         </h2>
         <p>← Свайп вліво — подобається: вакансію буде збережено, і ти побачиш її деталі.</p>
         <p>Свайп вправо → — пропустити й перейти до наступного відео.</p>
-        <p className={styles.note}>Або натисни ❤️ чи ✕ внизу. Відгук надсилається лише коли ти сам цього захочеш.</p>
+        <p className={styles.note}>Відгук надсилається лише коли ти сам цього захочеш.</p>
         <Button fullWidth autoFocus onClick={onClose}>
           Зрозуміло
         </Button>

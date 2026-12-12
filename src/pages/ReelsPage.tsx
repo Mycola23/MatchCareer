@@ -14,12 +14,7 @@ import { useMatchFeed } from '@/hooks/useMatchFeed';
 import { useReelsKeyboard } from '@/hooks/useReelsKeyboard';
 import { useSwipeGesture } from '@/hooks/useSwipeGesture';
 import { MOCK_VACANCIES } from '@/mocks/vacancies';
-import {
-  selectCompletedTest,
-  selectDismissedIds,
-  selectHasSeenReelsHint,
-  selectLikedIds,
-} from '@/store/selectors';
+import { selectCompletedTest, selectDismissedIds, selectHasSeenReelsHint, selectLikedIds } from '@/store/selectors';
 import { markReelsHintSeen, resetDismissed } from '@/store/slices/candidateSlice';
 import type { ReelsFilters, SwipeDirection } from '@/types/reels';
 import { applyReelsFilters, getAvailableCities, hasActiveFilters } from '@/utils/reelsFilters';
@@ -78,10 +73,7 @@ export function ReelsPage() {
     }
 
     return (
-      <ReelsEmptyState
-        title="Ти переглянув(-ла) усі професії у стрічці"
-        hint="Збережені професії чекають на тебе в Обраному."
-      >
+      <ReelsEmptyState title="Ти переглянув(-ла) усі професії у стрічці" hint="Збережені професії чекають на тебе в Обраному.">
         {dismissedIds.length > 0 && (
           <Button variant="lime" fullWidth onClick={() => dispatch(resetDismissed())}>
             Переглянути пропущені знову
@@ -115,8 +107,6 @@ export function ReelsPage() {
             stamp={exitDirection ?? swipe.direction}
             exitDirection={exitDirection}
             swipeHandlers={swipe.handlers}
-            onLike={like}
-            onDismiss={dismiss}
             onOpenFilters={() => setFilterOpen(true)}
           />
         ) : (
@@ -125,9 +115,7 @@ export function ReelsPage() {
       </div>
 
       {isHintOpen && <ReelsHintModal onClose={() => dispatch(markReelsHintSeen())} />}
-      {isFilterOpen && (
-        <ReelsFilterSheet filters={filters} cities={CITIES} onApply={applyFilters} onClose={closeFilters} />
-      )}
+      {isFilterOpen && <ReelsFilterSheet filters={filters} cities={CITIES} onApply={applyFilters} onClose={closeFilters} />}
     </div>
   );
 }

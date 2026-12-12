@@ -1,16 +1,24 @@
 import { useNavigate } from 'react-router-dom';
-import { ScreenPlaceholder } from '@/components/layout/ScreenPlaceholder';
+import { CareerDnaOverview } from '@/components/careerDna/CareerDnaOverview';
+import { ScreenLayout } from '@/components/layout/ScreenLayout';
+import { ProfileDataBlock } from '@/components/profile/ProfileDataBlock';
+import { ProfileStats } from '@/components/profile/ProfileStats';
 import { Button } from '@/components/ui/Button';
+import { PROFILE_COPY } from '@/constants/account';
 import { ROUTES } from '@/constants/routes';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
-import { selectCompletedTest } from '@/store/selectors';
+import { useFavoriteVacancies } from '@/hooks/useFavoriteVacancies';
+import { selectApplications, selectCareerDnaResult } from '@/store/selectors';
 import { resetAll, resetTest } from '@/store/slices/candidateSlice';
+import styles from './ProfilePage.module.css';
 
 export function ProfilePage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
-  const completedTest = useAppSelector(selectCompletedTest);
+  const favorites = useFavoriteVacancies();
+  const applications = useAppSelector(selectApplications);
+  const result = useAppSelector(selectCareerDnaResult);
 
   const handleRetake = () => {
     dispatch(resetTest());
@@ -18,17 +26,27 @@ export function ProfilePage() {
   };
 
   return (
-    <ScreenPlaceholder
-      title={completedTest ? 'Мій профіль' : 'Познайомимося із собою'}
-      screenIds="B22–B23"
-      hint={completedTest ? undefined : 'Пройди тест, щоб отримати персональні рекомендації професій.'}
-    >
-      <Button fullWidth onClick={completedTest ? handleRetake : () => navigate(ROUTES.QUIZ)}>
-        {completedTest ? 'Пройти тест повторно' : 'Пройти кар’єрний тест'}
-      </Button>
-      <Button fullWidth variant="danger" onClick={() => dispatch(resetAll())}>
-        Очистити мої локальні дані
-      </Button>
-    </ScreenPlaceholder>
+    <ScreenLayout title={PROFILE_COPY.title}>
+      <ProfileStats favoritesCount={favorites.length} applicationsCount={applications.length} />
+
+      {result === null ? (
+        <section className={styles.intro}>
+          <h2 className={styles.introTitle}>{PROFILE_COPY.introTitle}</h2>
+          <p className={styles.introText}>{PROFILE_COPY.introText}</p>
+          <Button fullWidth onClick={() => navigate(ROUTES.QUIZ)}>
+            {PROFILE_COPY.startTest}
+          </Button>
+        </section>
+      ) : (
+        <>
+          <CareerDnaOverview result={result} />
+          <Button variant="secondary" fullWidth onClick={handleRetake}>
+            {PROFILE_COPY.retake}
+          </Button>
+        </>
+      )}
+
+      <ProfileDataBlock onClear={() => dispatch(resetAll())} />
+    </ScreenLayout>
   );
 }

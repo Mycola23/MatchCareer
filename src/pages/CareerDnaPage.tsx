@@ -1,13 +1,11 @@
 import { useNavigate } from 'react-router-dom';
+import { CareerDnaOverview } from '@/components/careerDna/CareerDnaOverview';
 import { CareerDnaSummaryCard } from '@/components/careerDna/CareerDnaSummaryCard';
-import { DirectionScoreList } from '@/components/careerDna/DirectionScoreList';
 import { Button } from '@/components/ui/Button';
-import { CAREER_DIRECTIONS } from '@/constants/careerDirections';
 import { CAREER_DNA_COPY } from '@/constants/careerDna';
 import { ROUTES } from '@/constants/routes';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAppSelector } from '@/hooks/useAppSelector';
-import { QUIZ_UI } from '@/mocks/quizQuestions';
 import { selectCareerDnaResult } from '@/store/selectors';
 import { resetTest } from '@/store/slices/candidateSlice';
 import styles from './CareerDnaPage.module.css';
@@ -31,8 +29,6 @@ export function CareerDnaPage() {
     );
   }
 
-  const lead = CAREER_DIRECTIONS[result.ranked[0].parameter];
-
   const handleRetake = () => {
     dispatch(resetTest());
     navigate(ROUTES.QUIZ);
@@ -42,15 +38,7 @@ export function CareerDnaPage() {
     <div className={styles.page}>
       <h1 className={styles.title}>{CAREER_DNA_COPY.title}</h1>
 
-      {result.hasEqualScores ? (
-        <CareerDnaSummaryCard variant="neutral" title={CAREER_DNA_COPY.equalTitle} text={CAREER_DNA_COPY.equalText} />
-      ) : (
-        <CareerDnaSummaryCard variant="lead" label={CAREER_DNA_COPY.leadLabel} title={lead.label} text={lead.description} />
-      )}
-
-      <DirectionScoreList heading={CAREER_DNA_COPY.allDirections} ranked={result.ranked} />
-
-      <p className={styles.disclaimer}>{QUIZ_UI.result_disclaimer}</p>
+      <CareerDnaOverview result={result} />
 
       <div className={styles.actions}>
         <Button fullWidth onClick={() => navigate(ROUTES.REELS)}>

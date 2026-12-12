@@ -1,0 +1,7 @@
+.disclaimer {
+  padding: var(--space-md);
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-soft);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}

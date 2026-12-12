@@ -1,4 +1,4 @@
-import { ChevronUp, Heart, Pause, Play, SlidersHorizontal, Volume2, VolumeX, X } from 'lucide-react';
+import { ChevronUp, Pause, Play, SlidersHorizontal, Volume2, VolumeX } from 'lucide-react';
 import { useRef, useState, type PointerEvent, type SyntheticEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { buildVacancyPath } from '@/constants/routes';
@@ -25,8 +25,6 @@ interface ReelCardProps {
     onPointerUp: (event: PointerEvent<HTMLElement>) => void;
     onPointerCancel: () => void;
   };
-  onLike: () => void;
-  onDismiss: () => void;
   onOpenFilters: () => void;
 }
 
@@ -40,8 +38,6 @@ export function ReelCard({
   stamp,
   exitDirection,
   swipeHandlers,
-  onLike,
-  onDismiss,
   onOpenFilters,
 }: ReelCardProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -66,15 +62,10 @@ export function ReelCard({
   };
 
   const exitClass = exitDirection === null ? '' : exitDirection === 'left' ? styles.exitLeft : styles.exitRight;
-  const dragStyle =
-    exitDirection === null ? { transform: `translateX(${offsetX}px) rotate(${rotation}deg)` } : undefined;
+  const dragStyle = exitDirection === null ? { transform: `translateX(${offsetX}px) rotate(${rotation}deg)` } : undefined;
 
   return (
-    <article
-      className={`${styles.card} ${isDragging ? styles.dragging : ''} ${exitClass}`}
-      style={dragStyle}
-      {...swipeHandlers}
-    >
+    <article className={`${styles.card} ${isDragging ? styles.dragging : ''} ${exitClass}`} style={dragStyle} {...swipeHandlers}>
       {hasVideo ? (
         <video
           ref={videoRef}
@@ -103,12 +94,7 @@ export function ReelCard({
         <div className={styles.toolbar}>
           {!hasVideo && <span className={styles.demoLabel}>ДЕМО-ВІДЕО · 9:16</span>}
           <div className={styles.controls}>
-            <button
-              type="button"
-              className={styles.control}
-              onClick={togglePause}
-              aria-label={isPaused ? 'Відтворити' : 'Пауза'}
-            >
+            <button type="button" className={styles.control} onClick={togglePause} aria-label={isPaused ? 'Відтворити' : 'Пауза'}>
               {isPaused ? <Play size={20} aria-hidden="true" /> : <Pause size={20} aria-hidden="true" />}
             </button>
             <button
@@ -131,16 +117,10 @@ export function ReelCard({
         </div>
       </header>
 
-      <span
-        className={`${styles.stamp} ${styles.stampLike} ${stamp === 'left' ? styles.stampVisible : ''}`}
-        aria-hidden="true"
-      >
+      <span className={`${styles.stamp} ${styles.stampLike} ${stamp === 'left' ? styles.stampVisible : ''}`} aria-hidden="true">
         ❤️ Подобається
       </span>
-      <span
-        className={`${styles.stamp} ${styles.stampSkip} ${stamp === 'right' ? styles.stampVisible : ''}`}
-        aria-hidden="true"
-      >
+      <span className={`${styles.stamp} ${styles.stampSkip} ${stamp === 'right' ? styles.stampVisible : ''}`} aria-hidden="true">
         ✕ Пропустити
       </span>
 
@@ -164,7 +144,7 @@ export function ReelCard({
           </p>
 
           <ul className={styles.tags}>
-            {vacancy.tags.map((tag) => (
+            {vacancy.tags.map(tag => (
               <li key={tag} className={styles.tag}>
                 {tag}
               </li>
@@ -175,21 +155,6 @@ export function ReelCard({
             <ChevronUp size={18} aria-hidden="true" />
             Більше про професію
           </Link>
-        </div>
-
-        <div className={styles.actions}>
-          <button type="button" className={`${styles.action} ${styles.like}`} onClick={onLike} aria-label="Подобається">
-            <Heart size={26} fill="currentColor" aria-hidden="true" />
-          </button>
-          <p className={styles.swipeHint}>← Вліво — подобається · Вправо — пропустити →</p>
-          <button
-            type="button"
-            className={`${styles.action} ${styles.skip}`}
-            onClick={onDismiss}
-            aria-label="Пропустити"
-          >
-            <X size={26} aria-hidden="true" />
-          </button>
         </div>
       </div>
     </article>

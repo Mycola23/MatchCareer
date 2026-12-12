@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { VacancyAccordion } from '@/components/vacancy/VacancyAccordion';
 import { VacancyActionsBar } from '@/components/vacancy/VacancyActionsBar';
@@ -36,6 +36,11 @@ function VacancyDetails({ vacancy }: { vacancy: VacancyItem }) {
   const profile = useAppSelector(selectCandidateProfile);
   const { matchScore, matchTier } = useMemo(() => calculateVacancyMatch(profile, vacancy), [profile, vacancy]);
   const viewState = getVacancyViewState(vacancy.status, isApplied);
+
+  // Перехід зі списку не повинен відкривати сторінку посередині
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleToggleLike = () => dispatch(isLiked ? unlikeVacancy(vacancy.id) : likeVacancy(vacancy.id));
 
