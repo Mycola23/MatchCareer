@@ -1,4 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { PUNDYK_LIKES_THRESHOLD } from '@/constants/pundyk';
 import { QUIZ_QUESTION_COUNT } from '@/mocks/quizQuestions';
 import type { ApplicationRecord } from '@/types/application';
 import type { CandidateState } from '@/types/candidate';
@@ -15,6 +16,8 @@ export const initialCandidateState: CandidateState = {
   applications: [],
   isChristmasTheme: true,
   consecutiveSkips: 0,
+  hasShownPundykPrompt: false,
+  isPundykOpen: false,
 };
 
 const candidateSlice = createSlice({
@@ -61,6 +64,10 @@ const candidateSlice = createSlice({
       if (!state.likedIds.includes(id)) state.likedIds.push(id);
       state.dismissedIds = state.dismissedIds.filter((item) => item !== id);
       state.consecutiveSkips = 0;
+      if (state.likedIds.length === PUNDYK_LIKES_THRESHOLD && !state.hasShownPundykPrompt) {
+        state.isPundykOpen = true;
+        state.hasShownPundykPrompt = true;
+      }
     },
     unlikeVacancy(state, action: PayloadAction<string>) {
       state.likedIds = state.likedIds.filter((item) => item !== action.payload);
@@ -78,6 +85,10 @@ const candidateSlice = createSlice({
     /** Санту показано */
     resetConsecutiveSkips(state) {
       state.consecutiveSkips = 0;
+    },
+
+    closePundykOverlay(state) {
+      state.isPundykOpen = false;
     },
 
     // --- Відгуки ---
@@ -109,6 +120,7 @@ export const {
   resetDismissed,
   resetConsecutiveSkips,
   toggleChristmasTheme,
+  closePundykOverlay,
   submitApplication,
   resetAll,
 } = candidateSlice.actions;

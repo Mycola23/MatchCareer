@@ -54,6 +54,10 @@
   --duration-reel-exit: 220ms; /* збігається з REEL_EXIT_MS */
   --duration-reel-demo: 15s;
 
+  /* Пундик: тло оверлея та теплі хвильки навколо кнопки */
+  --color-warm-glow: rgba(185, 243, 91, 0.55);
+  --gradient-pundyk: var(--gradient-reel);
+
   /* Spacing */
   --space-2xs: 2px;
   --space-xs: 4px;
@@ -118,6 +122,9 @@
 
   --gradient-reel: linear-gradient(180deg, #166534 0%, #0f3923 48%, #091911 100%);
   --gradient-onboarding: linear-gradient(180deg, #991b1b 0%, #14532d 100%);
+
+  --color-warm-glow: rgba(245, 197, 66, 0.65);
+  --gradient-pundyk: var(--gradient-reel);
 
   /* Видно і на світлих, і на темних екранах */
   --color-snow: #b4d2e8;

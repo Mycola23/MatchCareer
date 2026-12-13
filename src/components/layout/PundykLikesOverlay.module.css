@@ -1,0 +1,126 @@
+/* Поверх будь-якого екрана, навігації та снігу */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--app-max-width);
+  margin-inline: auto;
+  overflow: hidden;
+  padding: var(--space-lg);
+  background: var(--gradient-pundyk);
+  animation: appear var(--transition-base);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Лежить на кнопці: лапки заходять на неї */
+.mascot {
+  position: relative;
+  z-index: 2;
+  width: min(280px, 80vw);
+  height: auto;
+  margin-bottom: -10px;
+  pointer-events: none;
+}
+
+.fallback {
+  display: flex;
+  justify-content: center;
+  padding-bottom: var(--space-lg);
+  color: var(--color-accent-lime);
+}
+
+.buttonGlowWrap {
+  position: relative;
+  display: flex;
+}
+
+/* Три хвильки: ::before, ::after і окреме кільце */
+.buttonGlowWrap::before,
+.buttonGlowWrap::after,
+.ring {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-warm-glow);
+  opacity: 0;
+  pointer-events: none;
+  animation: warmWave 2.4s ease-out infinite;
+}
+
+.buttonGlowWrap::after {
+  animation-delay: 0.8s;
+}
+
+.ring {
+  animation-delay: 1.6s;
+}
+
+.button {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 56px;
+  padding: var(--space-md) var(--space-xl);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent-lime);
+  color: var(--color-text-on-lime);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  box-shadow: 0 0 24px var(--color-warm-glow);
+  transition: background-color var(--transition-fast);
+}
+
+.button:hover {
+  background-color: var(--color-accent-lime-hover);
+}
+
+.button:focus-visible {
+  outline-color: var(--color-text-inverse);
+}
+
+.subtitle {
+  margin-top: var(--space-2xl);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+@keyframes warmWave {
+  from {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .buttonGlowWrap::before,
+  .buttonGlowWrap::after,
+  .ring {
+    animation: none;
+  }
+}

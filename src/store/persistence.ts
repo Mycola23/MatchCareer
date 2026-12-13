@@ -19,6 +19,7 @@ export function loadCandidateState(): CandidateState {
   const merged = { ...initialCandidateState, ...saved.state };
   // Крок тесту не може виходити за межі поточної кількості питань
   merged.quizStep = Math.min(Math.max(merged.quizStep, 0), Math.max(QUIZ_QUESTION_COUNT - 1, 0));
+  merged.isPundykOpen = false;
   return merged;
 }
 

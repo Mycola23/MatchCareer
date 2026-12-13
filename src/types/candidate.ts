@@ -15,4 +15,8 @@ export interface CandidateState {
   isChristmasTheme: boolean;
   /** Пропуски підряд у Reels; лайк або повернення пропущених обнуляє */
   consecutiveSkips: number;
+  /** Пундика вже показано — удруге не зʼявляється */
+  hasShownPundykPrompt: boolean;
+  /** Тимчасовий стан оверлея: після перезавантаження завжди false */
+  isPundykOpen: boolean;
 }

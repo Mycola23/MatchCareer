@@ -16,6 +16,7 @@ export const selectDismissedIds = (state: RootState) => state.candidate.dismisse
 export const selectApplications = (state: RootState) => state.candidate.applications;
 export const selectIsChristmasTheme = (state: RootState) => state.candidate.isChristmasTheme;
 export const selectConsecutiveSkips = (state: RootState) => state.candidate.consecutiveSkips;
+export const selectIsPundykOpen = (state: RootState) => state.candidate.isPundykOpen;
 
 /** Тест пройдено ⇔ є результат (окремого прапорця немає — без дублювання стану) */
 export const selectCompletedTest = (state: RootState) => state.candidate.careerDna !== null;
