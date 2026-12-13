@@ -12,7 +12,9 @@
   touch-action: pan-y;
   user-select: none;
   cursor: grab;
-  transition: transform var(--transition-base), opacity var(--transition-base);
+  transition:
+    transform var(--transition-base),
+    opacity var(--transition-base);
 }
 
 .card :focus-visible {
@@ -28,7 +30,9 @@
 .exitRight {
   opacity: 0;
   pointer-events: none;
-  transition: transform var(--duration-reel-exit) ease-in, opacity var(--duration-reel-exit) ease-in;
+  transition:
+    transform var(--duration-reel-exit) ease-in,
+    opacity var(--duration-reel-exit) ease-in;
 }
 .exitLeft {
   transform: translateX(-120%) rotate(-14deg);
@@ -246,4 +250,33 @@
   min-height: var(--touch-target);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-bold);
+}
+
+.swipeGlow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.swipeLike {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-accent-lime) 75%, transparent);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent-lime) 34%, transparent) 0%,
+    color-mix(in srgb, var(--color-accent-lime) 10%, transparent) 45%,
+    transparent 85%
+  );
+}
+
+.swipeSkip {
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-danger) 65%, transparent);
+  background: linear-gradient(
+    270deg,
+    color-mix(in srgb, var(--color-danger) 32%, transparent) 0%,
+    color-mix(in srgb, var(--color-danger) 10%, transparent) 45%,
+    transparent 85%
+  );
 }

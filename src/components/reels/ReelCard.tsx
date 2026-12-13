@@ -67,6 +67,10 @@ export function ReelCard({
   const exitClass = exitDirection === null ? '' : exitDirection === 'left' ? styles.exitLeft : styles.exitRight;
   const dragStyle = exitDirection === null ? { transform: `translateX(${offsetX}px) rotate(${rotation}deg)` } : undefined;
 
+  const swipeIntent: SwipeDirection | null = exitDirection ?? (offsetX < -12 ? 'left' : offsetX > 12 ? 'right' : null);
+  const swipeStrength = exitDirection !== null ? 1 : Math.min(1, Math.max(0, (Math.abs(offsetX) - 12) / 72));
+  const swipeGlowClass = swipeIntent === 'left' ? styles.swipeLike : swipeIntent === 'right' ? styles.swipeSkip : '';
+
   return (
     <article className={`${styles.card} ${isDragging ? styles.dragging : ''} ${exitClass}`} style={dragStyle} {...swipeHandlers}>
       {hasVideo ? (
@@ -89,7 +93,7 @@ export function ReelCard({
         <div className={styles.demoBackground} aria-hidden="true" />
       )}
       <div className={styles.scrim} aria-hidden="true" />
-
+      <div className={`${styles.swipeGlow} ${swipeGlowClass}`} style={{ opacity: swipeStrength }} aria-hidden="true" />
       <header className={styles.top}>
         <div className={styles.progress} aria-hidden="true">
           <span

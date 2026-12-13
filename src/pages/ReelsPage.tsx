@@ -74,6 +74,9 @@ export function ReelsPage() {
     closeFilters();
   };
 
+  const activeSwipe = exitDirection ?? swipe.direction;
+  const stageSwipeClass = activeSwipe === 'left' ? styles.stageLike : activeSwipe === 'right' ? styles.stageSkip : '';
+
   const renderEmptyState = () => {
     if (unseen.length > 0) {
       return (
@@ -86,10 +89,7 @@ export function ReelsPage() {
     }
 
     return (
-      <ReelsEmptyState
-        title="Ти переглянув(-ла) усі професії у стрічці"
-        hint="Збережені професії чекають на тебе в Обраному."
-      >
+      <ReelsEmptyState title="Ти переглянув(-ла) усі професії у стрічці" hint="Збережені професії чекають на тебе в Обраному.">
         {dismissedIds.length > 0 && (
           <Button variant="lime" fullWidth onClick={() => dispatch(resetDismissed())}>
             Переглянути пропущені знову
@@ -104,7 +104,7 @@ export function ReelsPage() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.stage} inert={isOverlayOpen}>
+      <div className={`${styles.stage} ${stageSwipeClass}`} inert={isOverlayOpen}>
         {next && (
           <div className={styles.underlay} aria-hidden="true">
             <span>{next.vacancy.companyName}</span>
@@ -132,9 +132,7 @@ export function ReelsPage() {
 
       {isHintOpen && <ReelsHintModal onClose={() => dispatch(markReelsHintSeen())} />}
       {isSantaOpen && <SantaDreamOverlay onClose={closeSanta} />}
-      {isFilterOpen && (
-        <ReelsFilterSheet filters={filters} cities={CITIES} onApply={applyFilters} onClose={closeFilters} />
-      )}
+      {isFilterOpen && <ReelsFilterSheet filters={filters} cities={CITIES} onApply={applyFilters} onClose={closeFilters} />}
     </div>
   );
 }
