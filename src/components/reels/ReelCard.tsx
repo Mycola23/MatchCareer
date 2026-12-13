@@ -65,21 +65,17 @@ export function ReelCard({
   };
 
   const exitClass = exitDirection === null ? '' : exitDirection === 'left' ? styles.exitLeft : styles.exitRight;
-  const dragStyle =
-    exitDirection === null ? { transform: `translateX(${offsetX}px) rotate(${rotation}deg)` } : undefined;
+  const dragStyle = exitDirection === null ? { transform: `translateX(${offsetX}px) rotate(${rotation}deg)` } : undefined;
 
   return (
-    <article
-      className={`${styles.card} ${isDragging ? styles.dragging : ''} ${exitClass}`}
-      style={dragStyle}
-      {...swipeHandlers}
-    >
+    <article className={`${styles.card} ${isDragging ? styles.dragging : ''} ${exitClass}`} style={dragStyle} {...swipeHandlers}>
       {hasVideo ? (
         <video
           ref={videoRef}
           className={styles.video}
           src={videoUrl}
           poster={vacancy.posterUrl || undefined}
+          preload="metadata"
           autoPlay
           loop
           playsInline
@@ -105,12 +101,7 @@ export function ReelCard({
         <div className={styles.toolbar}>
           {!hasVideo && <span className={styles.demoLabel}>ДЕМО-ВІДЕО · 9:16</span>}
           <div className={styles.controls}>
-            <button
-              type="button"
-              className={styles.control}
-              onClick={togglePause}
-              aria-label={isPaused ? 'Відтворити' : 'Пауза'}
-            >
+            <button type="button" className={styles.control} onClick={togglePause} aria-label={isPaused ? 'Відтворити' : 'Пауза'}>
               {isPaused ? <Play size={20} aria-hidden="true" /> : <Pause size={20} aria-hidden="true" />}
             </button>
             <button
@@ -133,16 +124,10 @@ export function ReelCard({
         </div>
       </header>
 
-      <span
-        className={`${styles.stamp} ${styles.stampLike} ${stamp === 'left' ? styles.stampVisible : ''}`}
-        aria-hidden="true"
-      >
+      <span className={`${styles.stamp} ${styles.stampLike} ${stamp === 'left' ? styles.stampVisible : ''}`} aria-hidden="true">
         ❤️ Подобається
       </span>
-      <span
-        className={`${styles.stamp} ${styles.stampSkip} ${stamp === 'right' ? styles.stampVisible : ''}`}
-        aria-hidden="true"
-      >
+      <span className={`${styles.stamp} ${styles.stampSkip} ${stamp === 'right' ? styles.stampVisible : ''}`} aria-hidden="true">
         ✕ Пропустити
       </span>
 
@@ -164,7 +149,7 @@ export function ReelCard({
           </p>
 
           <ul className={styles.tags}>
-            {vacancy.tags.map((tag) => (
+            {vacancy.tags.map(tag => (
               <li key={tag} className={styles.tag}>
                 {tag}
               </li>
